@@ -3,237 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perbandingan Pelayanan Klaim Kejadian - BRD AS-IS vs BRD TO-BE vs FSD</title>
+    <title>Perbandingan Pelayanan Klaim Kejadian (Update Nama List Baru)</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f2f5;
-            padding: 20px;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .header h1 {
-            font-size: 22px;
-            color: #1a1a2e;
-            margin-bottom: 8px;
-        }
-
-        .header p {
-            color: #555;
-            font-size: 13px;
-        }
-
-        .legend {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-        }
-
-        .legend-color {
-            width: 16px;
-            height: 16px;
-            border-radius: 3px;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; padding: 20px; font-size: 13px; line-height: 1.5; }
+        .header { text-align: center; margin-bottom: 30px; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .header h1 { font-size: 22px; color: #1a1a2e; margin-bottom: 8px; }
+        .header p { color: #555; font-size: 13px; }
+        .legend { display: flex; justify-content: center; gap: 20px; margin-top: 15px; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+        .legend-color { width: 16px; height: 16px; border-radius: 3px; }
         .legend-color.asis { background: #e3f2fd; border: 1px solid #1976d2; }
         .legend-color.tobe { background: #e8f5e9; border: 1px solid #388e3c; }
         .legend-color.fsd { background: #fff3e0; border: 1px solid #f57c00; }
-
-        .category-header {
-            background: #1a1a2e;
-            color: #fff;
-            padding: 12px 16px;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 6px 6px 0 0;
-            margin-top: 25px;
-        }
-
-        .table-container {
-            overflow-x: auto;
-            background: #fff;
-            border-radius: 0 0 8px 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            margin-bottom: 10px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 1200px;
-        }
-
-        thead th {
-            padding: 12px 10px;
-            text-align: left;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: 2px solid #ddd;
-            position: sticky;
-            top: 0;
-        }
-
+        .category-header { background: #1a1a2e; color: #fff; padding: 12px 16px; font-size: 14px; font-weight: 600; border-radius: 6px 6px 0 0; margin-top: 25px; }
+        .table-container { overflow-x: auto; background: #fff; border-radius: 0 0 8px 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; min-width: 1200px; }
+        thead th { padding: 12px 10px; text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #ddd; position: sticky; top: 0; }
         thead th:nth-child(1) { width: 35px; background: #f8f9fa; }
-        thead th:nth-child(2) { width: 200px; background: #f8f9fa; }
+        thead th:nth-child(2) { width: 220px; background: #f8f9fa; }
         thead th:nth-child(3) { background: #e3f2fd; color: #1565c0; }
         thead th:nth-child(4) { background: #e8f5e9; color: #2e7d32; }
         thead th:nth-child(5) { background: #fff3e0; color: #e65100; }
-
-        tbody td {
-            padding: 10px;
-            border-bottom: 1px solid #eee;
-            vertical-align: top;
-            font-size: 12px;
-        }
-
-        tbody td:nth-child(1) {
-            text-align: center;
-            font-weight: 600;
-            color: #666;
-        }
-
-        tbody td:nth-child(2) {
-            font-weight: 600;
-            color: #1a1a2e;
-        }
-
+        tbody td { padding: 10px; border-bottom: 1px solid #eee; vertical-align: top; font-size: 12px; }
+        tbody td:nth-child(1) { text-align: center; font-weight: 600; color: #666; }
+        tbody td:nth-child(2) { font-weight: 600; color: #1a1a2e; }
         tbody td:nth-child(3) { background: #f8fbff; }
         tbody td:nth-child(4) { background: #f8fdf8; }
         tbody td:nth-child(5) { background: #fffdf8; }
-
-        tbody tr:hover {
-            background: #f5f5f5;
-        }
-
+        tbody tr:hover { background: #f5f5f5; }
         tbody tr:hover td:nth-child(3) { background: #e8f1fd; }
         tbody tr:hover td:nth-child(4) { background: #e9f7ea; }
         tbody tr:hover td:nth-child(5) { background: #fff5e6; }
-
-        .sub-item {
-            padding-left: 15px;
-            font-style: italic;
-            color: #555;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-size: 10px;
-            font-weight: 600;
-            margin-left: 5px;
-        }
-
+        .badge { display: inline-block; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: 600; margin-left: 5px; }
         .badge-new { background: #c8e6c9; color: #2e7d32; }
         .badge-split { background: #fff9c4; color: #f57f17; }
-        .badge-na { background: #f5f5f5; color: #999; }
-
-        .empty-cell {
-            color: #bbb;
-            font-style: italic;
-            text-align: center;
-        }
-
-        .note {
-            font-size: 11px;
-            color: #777;
-            margin-top: 4px;
-            padding-top: 4px;
-            border-top: 1px dashed #ddd;
-        }
-
-        .summary-box {
-            background: #fff;
-            border-radius: 8px;
-            padding: 20px;
-            margin-top: 25px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .summary-box h3 {
-            font-size: 15px;
-            margin-bottom: 12px;
-            color: #1a1a2e;
-        }
-
-        .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-        }
-
-        .summary-card {
-            padding: 15px;
-            border-radius: 6px;
-            border: 1px solid #e0e0e0;
-        }
-
-        .summary-card.asis { border-left: 4px solid #1976d2; }
-        .summary-card.tobe { border-left: 4px solid #388e3c; }
-        .summary-card.fsd { border-left: 4px solid #f57c00; }
-
-        .summary-card h4 {
-            font-size: 13px;
-            margin-bottom: 6px;
-        }
-
-        .summary-card p {
-            font-size: 12px;
-            color: #555;
-        }
-
-        .mapping-note {
-            background: #fffde7;
-            border: 1px solid #fdd835;
-            border-radius: 6px;
-            padding: 12px 16px;
-            margin: 15px 0;
-            font-size: 12px;
-            color: #555;
-        }
-
-        .mapping-note strong {
-            color: #333;
-        }
-
-        @media print {
-            body { padding: 10px; }
-            .table-container { box-shadow: none; border: 1px solid #ddd; }
-        }
+        .badge-na { background: #ffebee; color: #c62828; }
+        .empty-cell { color: #bbb; font-style: italic; text-align: center; }
+        .note { font-size: 11px; color: #777; margin-top: 4px; padding-top: 4px; border-top: 1px dashed #ddd; }
+        .mapping-note { background: #fffde7; border: 1px solid #fdd835; border-radius: 6px; padding: 12px 16px; margin: 15px 0; font-size: 12px; color: #555; }
+        .mapping-note strong { color: #333; }
+        .unmapped-header { background: #c62828; color: #fff; padding: 12px 16px; font-size: 14px; font-weight: 600; border-radius: 6px 6px 0 0; margin-top: 25px; }
+        @media print { body { padding: 10px; } .table-container { box-shadow: none; border: 1px solid #ddd; } }
     </style>
 </head>
 <body>
 
 <div class="header">
     <h1>Perbandingan Pelayanan Klaim Kejadian</h1>
-    <p>BRD YANDU Next-Gen Divisi Layanan (AS-IS & TO-BE) vs FSD Layanan YANDU V.0.2</p>
+    <p>BRD YANDU Next-Gen (AS-IS & TO-BE) vs FSD V.0.2 — <strong>(Nama Kejadian Telah Disesuaikan dengan List Baru)</strong></p>
     <div class="legend">
         <div class="legend-item"><div class="legend-color asis"></div> BRD AS-IS (Bab 4.3)</div>
         <div class="legend-item"><div class="legend-color tobe"></div> BRD TO-BE (Bab 4.4)</div>
@@ -242,19 +60,17 @@
 </div>
 
 <div class="mapping-note">
-    <strong>Catatan Pemetaan:</strong> Nama kejadian telah diseragamkan agar mudah dibandingkan. 
-    Kejadian yang dipecah menjadi beberapa sub-proses di FSD ditandai dengan <span class="badge badge-split">SPLIT</span>. 
-    Kejadian baru yang hanya ada di TO-BE ditandai dengan <span class="badge badge-new">BARU</span>.
+    <strong>Catatan Pemetaan:</strong> Nama kejadian di bawah ini sudah <strong>diganti 100%</strong> menggunakan list baru yang Anda berikan. Kejadian yang sebelumnya digabung di BRD (seperti Cacat, Gugur/Tewas, Keluarga MD, Beasiswa) kini telah dipecah sesuai list baru dan ditandai <span class="badge badge-split">SPLIT</span>. Typo "Meninngal" telah dikoreksi.
 </div>
 
-<!-- KATEGORI 1: PESERTA AKTIF -->
+<!-- KATEGORI A: PESERTA AKTIF -->
 <div class="category-header">A. PROSES BISNIS UNTUK PESERTA AKTIF</div>
 <div class="table-container">
     <table>
         <thead>
             <tr>
                 <th>No</th>
-                <th>Jenis Pelayanan Klaim Kejadian</th>
+                <th>Nama Kejadian (List Baru)</th>
                 <th>BRD AS-IS (Tujuan)</th>
                 <th>BRD TO-BE (Tujuan)</th>
                 <th>FSD (Tujuan)</th>
@@ -265,79 +81,78 @@
                 <td>1</td>
                 <td>Pensiun</td>
                 <td>Memproses peserta yang memasuki masa purna tugas dengan hak pensiun untuk memperoleh manfaat THT-TA Pensiun dan Pensiun Pertama.</td>
-                <td>Memproses klaim Pensiun Pertama dan THT-TA dengan integrasi API Kemenkeu (metadata e-SKPP) dan penambahan proses registrasi pengunjung/klaim.</td>
+                <td>Sama dengan AS-IS + tambahan proses registrasi pengunjung. Integrasi API Kemenkeu untuk penarikan metadata e-SKPP otomatis.</td>
                 <td>Memproses pengajuan klaim manfaat Pensiun (TA + Pensiun Pertama) bagi peserta yang memasuki masa pensiun dengan hak pensiun.</td>
             </tr>
             <tr>
                 <td>2</td>
-                <td>Berhenti Dengan Hak Tunjangan</td>
-                <td>Memproses peserta aktif yang berhenti sebelum usia pensiun normal namun memenuhi syarat masa kerja, untuk memperoleh manfaat NTTA dan Tunjangan Berbatas Waktu.</td>
-                <td>Memproses manfaat NTTA dan Tunjangan Terbatas dengan fleksibilitas input persentase skorsing dan registrasi pengunjung.</td>
+                <td>Berhenti dengan hak tunjangan</td>
+                <td>Memproses peserta aktif yang berhenti sebelum usia pensiun normal namun memenuhi syarat masa kerja, untuk memperoleh NTTA dan Tunjangan Berbatas Waktu.</td>
+                <td>Fleksibilitas input persentase skorsing (tidak fixed 75%) dan rekomendasi batas waktu tunjangan berdasarkan formula masa kerja.</td>
                 <td>Memproses pengajuan klaim manfaat NTTA + Tunjangan Terbatas bagi peserta yang berhenti dari dinas dengan hak tunjangan.</td>
             </tr>
             <tr>
                 <td>3</td>
-                <td>Berhenti Tanpa Hak Pensiun</td>
+                <td>Berhenti tanpa hak pensiun</td>
                 <td>Memproses peserta aktif yang berhenti tanpa memenuhi syarat pensiun, untuk memperoleh pengembalian nilai tunai iuran berupa NTTA dan NTIP.</td>
-                <td>Memproses manfaat NTTA dan NTIP dengan penyesuaian perhitungan otomatis berdasarkan selisih TMT Pembayaran Gaji dan TMT Berhenti.</td>
-                <td>Memproses pengajuan klaim manfaat NTTA + NTIP bagi peserta yang berhenti dari dinas tanpa hak pensiun (Pemberhentian Dengan Hormat/Tidak Dengan Hormat).</td>
+                <td>Persentase skorsing fleksibel sesuai SK. Penyesuaian perhitungan otomatis berdasarkan selisih TMT Pembayaran Gaji dan TMT Berhenti.</td>
+                <td>Memproses pengajuan klaim manfaat NTTA + NTIP bagi peserta yang berhenti dari dinas tanpa hak pensiun (PDH/PTDH).</td>
             </tr>
             <tr>
                 <td>4</td>
-                <td>Meninggal Dunia Dalam Dinas Aktif (JKm)</td>
-                <td>Memproses pengajuan hak waris atas manfaat peserta aktif yang meninggal dunia, meliputi NTTA, SKS, UDW, Beasiswa, dan Biaya Pemakaman.</td>
-                <td>Memproses hak waris (NTTA, SKS, UDW, Beasiswa) dengan validasi otomatis status ahli waris dan integrasi data kepesertaan.</td>
-                <td>Memproses pengajuan klaim manfaat ahli waris bagi peserta aktif yang meninggal dunia dalam dinas.</td>
+                <td>Meninggal Dunia Aktif Biasa</td>
+                <td>Memproses pengajuan hak waris atas manfaat peserta aktif yang meninggal dunia (JKm): NTTA, SKS, UDW, Beasiswa, dan Biaya Pemakaman.</td>
+                <td>Validasi otomatis status ahli waris dan integrasi data kepesertaan. Konfirmasi SP THT + SP JKm diterbitkan terpisah.</td>
+                <td>Memproses pengajuan klaim manfaat ahli waris (NTTA, SKS, UDW, Beasiswa/NTIP) bagi peserta aktif yang meninggal dunia dalam dinas.</td>
             </tr>
             <tr>
                 <td>5</td>
-                <td>Kecelakaan Kerja (JKK) – Proses Perawatan</td>
-                <td>Memastikan peserta yang mengalami kecelakaan kerja memperoleh jaminan dan pembiayaan perawatan medis di fasilitas kesehatan.</td>
-                <td>Memproses jaminan (SJP/SPJP) dan restitusi/reimburse secara digital melalui Website/Landing Page yang terintegrasi langsung dengan YANDU NG.</td>
-                <td>Memproses pengajuan jaminan perawatan JKK (SJP/SPJP) dan klaim biaya perawatan (Restitusi dari RS / Reimburse dari Peserta & Satker) hingga pembayaran.</td>
+                <td>Cacat Dinas Biasa <span class="badge badge-split">SPLIT</span></td>
+                <td rowspan="2">Memberikan manfaat Santunan Cacat dan/atau Tunjangan Cacat Pensiun kepada peserta yang dinyatakan cacat akibat kecelakaan kerja.</td>
+                <td rowspan="2">Notifikasi otomatis alih kejadian (Cacat Tetap Bekerja ke Cacat Pensiun) berdasarkan data medis terintegrasi.</td>
+                <td>Memproses Santunan Cacat (Lump Sum), Golongan HANYA A. Cap maksimal 30.8x Gapok. Kejadian >= 1 Juli 2015.</td>
             </tr>
             <tr>
                 <td>6</td>
-                <td>Kecelakaan Kerja (JKK) – Kejadian Cacat <span class="badge badge-split">SPLIT di FSD</span></td>
-                <td>Memberikan manfaat Santunan Cacat dan/atau Tunjangan Cacat Pensiun kepada peserta yang dinyatakan cacat akibat kecelakaan kerja.</td>
-                <td>Memberikan manfaat Santunan/Tunjangan Cacat dengan notifikasi otomatis alih kejadian (Cacat Tetap Bekerja ke Cacat Pensiun) berdasarkan data medis.</td>
-                <td>
-                    <div><strong>Cacat Dinas Biasa:</strong> Memproses pengajuan klaim Santunan Cacat (Lump Sum) bagi peserta yang mengalami kecelakaan kerja/PAK dengan kondisi cacat kategori Dinas Biasa.</div>
-                    <div style="margin-top:6px;"><strong>Cacat Dinas Khusus:</strong> Memproses pengajuan klaim Santunan Cacat (Lump Sum) bagi peserta yang mengalami kecelakaan kerja/PAK dengan kondisi cacat kategori Dinas Khusus.</div>
-                </td>
+                <td>Cacat Dinas Khusus <span class="badge badge-split">SPLIT</span></td>
+                <td>Memproses Santunan Cacat (Lump Sum), Golongan HANYA C dan B. Cap: Golongan C = 61.6x Gapok, Golongan B = 49.3x Gapok.</td>
             </tr>
             <tr>
                 <td>7</td>
-                <td>Kecelakaan Kerja (JKK) – Kejadian Gugur/Tewas <span class="badge badge-split">SPLIT di FSD</span></td>
-                <td>Memproses manfaat bagi ahli waris peserta yang meninggal dunia dalam tugas, meliputi NTTA, SRKK, Biaya Pengangkutan, Beasiswa, dan Pensiun Warakawuri/Tunjangan.</td>
-                <td>Memproses manfaat SRKK, Beasiswa, dan Pensiun Warakawuri dengan fitur Bintang Jasa/Pahlawan terintegrasi untuk penentuan masa terusan gaji.</td>
-                <td>
-                    <div><strong>Meninggal Dunia Aktif Tewas:</strong> Memproses pengajuan klaim manfaat NTTA + SRKK + Biaya Pengangkutan + Beasiswa (opsional) bagi ahli waris peserta yang meninggal dunia dalam kondisi TEWAS saat dinas aktif.</div>
-                    <div style="margin-top:6px;"><strong>Meninggal Dunia Aktif Gugur:</strong> Memproses pengajuan klaim manfaat NTTA + SRKK + Biaya Pengangkutan + Beasiswa (opsional) bagi ahli waris peserta yang meninggal dunia dalam kondisi GUGUR saat dinas aktif.</div>
-                </td>
+                <td>Meninggal Dunia Aktif Tewas <span class="badge badge-split">SPLIT</span></td>
+                <td rowspan="2">Memproses manfaat bagi ahli waris peserta yang meninggal dunia dalam tugas: NTTA, SRKK, Biaya Pengangkutan, Beasiswa, Pensiun Warakawuri.</td>
+                <td rowspan="2">Fitur Bintang Jasa/Pahlawan terintegrasi di form kejadian untuk penentuan masa terusan gaji di kesatuan.</td>
+                <td>Memproses NTTA + SRKK (Rp275jt/Rp350jt) + Biaya Pengangkutan + Beasiswa (opsional). Card Pensiun Warakawuri DIHAPUS dari Tab 4.</td>
             </tr>
             <tr>
                 <td>8</td>
-                <td>Keluarga Peserta Meninggal Dunia <span class="badge badge-split">SPLIT di FSD</span></td>
-                <td>Memproses klaim Biaya Pemakaman Istri/Suami (BPI/S) atau Biaya Pemakaman Anak (BPA) bagi keluarga peserta aktif yang meninggal dunia.</td>
-                <td>Memproses BPI/S atau BPA dengan penarikan data otomatis dari Profil Master dan validasi kependudukan (NIK/Dukcapil).</td>
-                <td>
-                    <div><strong>Istri/Suami Meninggal Dunia (Peserta Aktif):</strong> Memproses pengajuan klaim Biaya Pemakaman Istri/Suami bagi keluarga peserta aktif yang meninggal dunia.</div>
-                    <div style="margin-top:6px;"><strong>Anak Meninggal Dunia (Peserta Aktif):</strong> Memproses pengajuan klaim Biaya Pemakaman Anak bagi keluarga peserta aktif yang meninggal dunia.</div>
-                </td>
+                <td>Meninggal Dunia Aktif Gugur <span class="badge badge-split">SPLIT</span></td>
+                <td>Memproses NTTA + SRKK (Rp400jt/Rp450jt) + Biaya Pengangkutan + Beasiswa (opsional). Card Pensiun Warakawuri DIHAPUS dari Tab 4.</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>Peserta Aktif - Istri/suami meninggal dunia <span class="badge badge-split">SPLIT</span></td>
+                <td rowspan="2">Memproses klaim Biaya Pemakaman Istri/Suami (BPI/S) atau Biaya Pemakaman Anak (BPA) bagi keluarga peserta aktif yang meninggal dunia.</td>
+                <td rowspan="2">Penarikan data otomatis dari Profil Master dan validasi kependudukan (NIK/Dukcapil).</td>
+                <td>Memproses BPI/S (Rp 4.000.000 fixed). Validasi: Istri/Suami dinikahi SETELAH pensiun = TIDAK BERHAK.</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>Peserta Aktif - Anak meninggal Dunia <span class="badge badge-split">SPLIT</span></td>
+                <td>Memproses BPA (Rp 3.000.000 fixed). Validasi: Anak lahir SETELAH pensiun = TIDAK BERHAK.</td>
             </tr>
         </tbody>
     </table>
 </div>
 
-<!-- KATEGORI 2: PESERTA PENSIUN -->
+<!-- KATEGORI B: PESERTA PENSIUN -->
 <div class="category-header">B. PROSES BISNIS UNTUK PESERTA PENSIUN</div>
 <div class="table-container">
     <table>
         <thead>
             <tr>
                 <th>No</th>
-                <th>Jenis Pelayanan Klaim Kejadian</th>
+                <th>Nama Kejadian (List Baru)</th>
                 <th>BRD AS-IS (Tujuan)</th>
                 <th>BRD TO-BE (Tujuan)</th>
                 <th>FSD (Tujuan)</th>
@@ -345,48 +160,50 @@
         </thead>
         <tbody>
             <tr>
-                <td>9</td>
-                <td>Penerima Pensiun Sendiri Meninggal Dunia</td>
-                <td>Membayarkan BPPP dan UDW, menghentikan pembayaran pensiun, serta melanjutkan/mengalihkan hak pensiun kepada ahli waris.</td>
-                <td>Memproses BPPP, UDW, dan alih status pensiun dengan validasi otomatis hak UDW (mencegah ganda) dan penghentian DAPEM otomatis.</td>
-                <td>Memproses pengajuan klaim manfaat BPPP + UDW bagi ahli waris peserta pensiun yang meninggal dunia.</td>
-            </tr>
-            <tr>
-                <td>10</td>
-                <td>Istri/Suami/Anak Pensiunan Meninggal Dunia <span class="badge badge-split">SPLIT di FSD</span></td>
-                <td>Memproses klaim Biaya Pemakaman (BPI/S atau BPA) dan UDW bagi keluarga pensiunan yang meninggal dunia.</td>
-                <td>Memproses BPI/S, BPA, dan UDW dengan perhitungan otomatis penghentian tunjangan dan hutang keterlanjuran bayar.</td>
-                <td>
-                    <div><strong>Pensiun Sendiri – Istri/Suami Meninggal Dunia:</strong> Memproses klaim Biaya Pemakaman Istri/Suami (BPI/S) bagi peserta pensiun yang istri/suaminya meninggal dunia.</div>
-                    <div style="margin-top:6px;"><strong>Pensiun Sendiri – Anak Meninggal Dunia:</strong> Memproses klaim Biaya Pemakaman Anak (BPA) bagi peserta pensiun yang anaknya meninggal dunia.</div>
-                </td>
-            </tr>
-            <tr>
                 <td>11</td>
-                <td>Penerima Pensiun Warakawuri Meninggal Dunia</td>
-                <td>Membayarkan BPI/S dan/atau UDW, menghentikan pembayaran pensiun, dan/atau mengalihkan hak pensiun kepada ahli waris yang berhak.</td>
-                <td>Memproses BPI/S dan UDW dengan validasi ahli waris lanjutan dan pencegahan pembayaran pada status klaim punah.</td>
-                <td>Memproses pengajuan klaim manfaat BPPP + UDW + Tunjangan Yatim-Piatu (jika ada anak berhak) bagi ahli waris peserta Wari/Janda/Duda (penerima Pensiun Warakawuri) yang meninggal dunia.</td>
+                <td>Meninggal Dunia Setelah Pensiun</td>
+                <td>Membayarkan BPPP dan UDW, menghentikan pembayaran pensiun, serta melanjutkan/mengalihkan hak pensiun kepada ahli waris.</td>
+                <td>Validasi otomatis hak UDW (mencegah penerima yang juga Pensiun Sendiri mendapat UDW). Penghentian DAPEM otomatis.</td>
+                <td>Memproses BPPP + UDW bagi ahli waris peserta pensiun yang meninggal dunia. UDW otomatis tersembunyi jika penerima = Pensiun Sendiri.</td>
             </tr>
             <tr>
                 <td>12</td>
-                <td>Perpanjangan Tunjangan Anak / Tunjangan Yatim-Piatu</td>
+                <td>Istri/suami meninggal Dunia Setelah Pensiun <span class="badge badge-split">SPLIT</span></td>
+                <td rowspan="2">Memproses klaim Biaya Pemakaman (BPI/S atau BPA) dan UDW bagi keluarga pensiunan yang meninggal dunia.</td>
+                <td rowspan="2">Perhitungan otomatis penghentian tunjangan dan hutang keterlanjuran bayar.</td>
+                <td>Memproses BPI/S (Rp 4.000.000 fixed). Validasi otomatis: dinikahi setelah pensiun = TIDAK BERHAK.</td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td>Anak meninggal Dunia Setelah Pensiun <span class="badge badge-split">SPLIT</span></td>
+                <td>Memproses BPA (Rp 3.000.000 fixed). Validasi otomatis: lahir setelah pensiun = TIDAK BERHAK.</td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td>Pensiun Wari/Janda/Duda - Meninggal Dunia</td>
+                <td>Membayarkan BPI/S dan/atau UDW, menghentikan pembayaran pensiun, dan/atau mengalihkan hak pensiun kepada ahli waris.</td>
+                <td>Validasi ahli waris lanjutan dan pencegahan pembayaran pada status klaim punah.</td>
+                <td>Memproses BPPP + UDW + Tunjangan Yatim-Piatu (jika ada anak berhak) bagi ahli waris peserta Wari/Janda/Duda yang meninggal dunia.</td>
+            </tr>
+            <tr>
+                <td>15</td>
+                <td>Tunjangan Yatim Piatu</td>
                 <td>Memproses perpanjangan hak tunjangan anak yang telah berusia 21 tahun namun masih memenuhi syarat (kuliah) hingga usia 25 tahun.</td>
-                <td>Memproses perpanjangan tunjangan dengan integrasi PDDT (Pangkalan Data Pendidikan Tinggi) dan penanganan Anak Berkebutuhan Khusus (ABK) tanpa batas usia.</td>
-                <td>Memproses pengajuan Alih Status Tunjangan Yatim/Piatu/Yatim-Piatu — penyesuaian nominal tunjangan akibat perubahan jumlah anak yang masih berhak.</td>
+                <td>Integrasi PDDT (Pangkalan Data Pendidikan Tinggi) dan penanganan Anak Berkebutuhan Khusus (ABK) tanpa batas usia.</td>
+                <td>Memproses Alih Status Tunjangan Yatim/Piatu/Yatim-Piatu akibat perubahan jumlah anak yang masih berhak (rekalkulasi nominal).</td>
             </tr>
         </tbody>
     </table>
 </div>
 
-<!-- KATEGORI 3: KHUSUS / SUPLEMEN -->
+<!-- KATEGORI C: KHUSUS / SUPLEMEN -->
 <div class="category-header">C. PROSES BISNIS KHUSUS / SUPLEMEN</div>
 <div class="table-container">
     <table>
         <thead>
             <tr>
                 <th>No</th>
-                <th>Jenis Pelayanan Klaim Kejadian</th>
+                <th>Nama Kejadian (List Baru)</th>
                 <th>BRD AS-IS (Tujuan)</th>
                 <th>BRD TO-BE (Tujuan)</th>
                 <th>FSD (Tujuan)</th>
@@ -394,55 +211,36 @@
         </thead>
         <tbody>
             <tr>
-                <td>13</td>
-                <td>Beasiswa JKM/JKK <span class="badge badge-split">SPLIT di FSD</span></td>
-                <td>Memberikan manfaat bantuan beasiswa kepada anak peserta atau ahli waris yang memenuhi persyaratan program JKM/JKK.</td>
-                <td>Memproses beasiswa dengan opsi mekanisme Tunai (Cash) atau Asuransi Jiwa (TPB) dan tanpa perlu penyembunyian (hide) data manual untuk anak kedua.</td>
-                <td>
-                    <div><strong>Beasiswa JKK:</strong> Memproses klaim beasiswa bagi anak dari peserta yang meninggal dunia dalam kondisi Gugur/Tewas/Kecelakaan Kerja (JKK).</div>
-                    <div style="margin-top:6px;"><strong>Beasiswa JKM:</strong> Memproses klaim beasiswa bagi anak dari peserta yang meninggal dunia dalam kondisi Biasa (Meninggal Dunia Aktif Biasa, JKM).</div>
-                </td>
-            </tr>
-            <tr>
-                <td>14</td>
-                <td>Registrasi Klaim <span class="badge badge-new">BARU di TO-BE</span></td>
-                <td class="empty-cell">Belum tersedia pada kondisi AS-IS</td>
-                <td>Mencatat seluruh dokumen klaim yang masuk secara terpusat, menentukan status (diterima/pending/ditolak), dan menyimpan data registrasi secara otomatis di YANDU NG.</td>
-                <td>Mencatat pengajuan klaim peserta sebagai pintu masuk proses klaim di YANDU NG.</td>
-            </tr>
-            <tr>
-                <td>15</td>
-                <td>Uang Kekurangan Pensiun (UKP)</td>
-                <td>Membayarkan hak peserta akibat kekurangan data/rapel yang belum terbayarkan, serta mengembalikan kelebihan potongan hutang tunjangan.</td>
-                <td>Memproses UKP dengan parameter fleksibel, penyesuaian gaji pokok otomatis berdasarkan tabel SKEP, dan penyatuan alur proses cabang dan pusat.</td>
-                <td>Memproses pembayaran hak peserta akibat kekurangan data/rapel yang belum terbayarkan, atau pengembalian kelebihan potongan hutang tunjangan.</td>
-            </tr>
-            <tr>
                 <td>16</td>
-                <td>Kejadian Hutang</td>
-                <td>Mencatat dan menyelesaikan kewajiban pembayaran akibat keterlanjuran bayar, keterlambatan pelaporan, atau hutang TGR/Non-TGR.</td>
-                <td>Mencatat dan menyelesaikan hutang dengan perhitungan otomatis keterlanjuran bayar, notifikasi ke peserta, dan integrasi flagging kredit/pinjaman mitra.</td>
-                <td>Mencatat, mengelola, dan menyelesaikan seluruh siklus hidup hutang/piutang peserta — mulai dari pencatatan awal, potongan otomatis, keringanan, pengendalian minimal gaji, deteksi kelebihan bayar, hingga pelunasan manual.</td>
+                <td>Beasiswa JKK <span class="badge badge-split">SPLIT</span></td>
+                <td rowspan="2">Memberikan manfaat bantuan beasiswa kepada anak peserta atau ahli waris yang memenuhi persyaratan program JKM/JKK.</td>
+                <td rowspan="2">Opsi mekanisme Tunai (Cash) atau Asuransi Jiwa (TPB). TANPA perlu proses hide data manual untuk anak kedua.</td>
+                <td>Memproses klaim beasiswa bagi anak dari peserta yang meninggal dunia dalam kondisi Gugur/Tewas/JKK.</td>
             </tr>
             <tr>
                 <td>17</td>
-                <td>Mutasi Data Peserta</td>
-                <td>Mengelola perubahan data dan status peserta/penerima pensiun yang berdampak terhadap hak dan pembayaran manfaat.</td>
-                <td>Mengelola perubahan data dengan perhitungan keterlanjuran bayar otomatis, integrasi API Dukcapil/Kemenag, dan sinkronisasi real-time ke Master Data Management (MDM).</td>
-                <td>Memproses berbagai jenis mutasi data peserta/keluarga — perpanjangan kuliah, pindah kantor bayar, tambah anggota keluarga, dan penghentian tunjangan — dengan perhitungan otomatis keterlanjuran bayar bila diperlukan.</td>
+                <td>Beasiswa JKM <span class="badge badge-split">SPLIT</span></td>
+                <td>Memproses klaim beasiswa bagi anak dari peserta yang meninggal dunia dalam kondisi Biasa (JKM).</td>
+            </tr>
+            <tr>
+                <td>18</td>
+                <td>Uang Kekurangan Pensiun</td>
+                <td>Membayarkan hak peserta akibat kekurangan data/rapel yang belum terbayarkan, atau pengembalian kelebihan potongan hutang.</td>
+                <td>Parameter fleksibel, penyesuaian gaji pokok otomatis berdasarkan tabel SKEP, dan penyatuan alur proses cabang dan pusat.</td>
+                <td>Memproses pembayaran hak peserta akibat kekurangan data/rapel, atau pengembalian kelebihan potongan hutang tunjangan.</td>
             </tr>
         </tbody>
     </table>
 </div>
 
-<!-- KATEGORI 4: HANYA DI FSD -->
+<!-- KATEGORI D: KEJADIAN TAMBAHAN (FSD) -->
 <div class="category-header">D. KEJADIAN TAMBAHAN (Hanya Teridentifikasi di FSD)</div>
 <div class="table-container">
     <table>
         <thead>
             <tr>
                 <th>No</th>
-                <th>Jenis Pelayanan Klaim Kejadian</th>
+                <th>Nama Kejadian (List Baru)</th>
                 <th>BRD AS-IS (Tujuan)</th>
                 <th>BRD TO-BE (Tujuan)</th>
                 <th>FSD (Tujuan)</th>
@@ -450,81 +248,95 @@
         </thead>
         <tbody>
             <tr>
-                <td>18</td>
-                <td>Tunjangan Orang Tua – Meninggal</td>
-                <td class="empty-cell">—</td>
-                <td class="empty-cell">—</td>
-                <td>Memproses pengajuan klaim manfaat Tunjangan Orang Tua bagi Orang Tua peserta yang meninggal dunia (tanpa Wari & Anak yang berhak), sebagai kejadian TERSENDIRI.</td>
-            </tr>
-            <tr>
                 <td>19</td>
-                <td>Pensiun Wari/Janda/Duda</td>
+                <td>Tunjangan Orang Tua</td>
                 <td class="empty-cell">—</td>
                 <td class="empty-cell">—</td>
-                <td>Memproses pengajuan klaim manfaat Pensiun Warakawuri bagi Istri/Suami peserta yang meninggal dunia, sebagai kejadian TERSENDIRI (terpisah dari kejadian Meninggal Dunia).</td>
+                <td>Memproses klaim manfaat Tunjangan Orang Tua bagi Orang Tua peserta yang meninggal dunia (tanpa Wari & Anak yang berhak).</td>
             </tr>
             <tr>
                 <td>20</td>
-                <td>Meninggal Peserta TASPEN</td>
+                <td>Pensiun Wari/Janda/Duda</td>
                 <td class="empty-cell">—</td>
                 <td class="empty-cell">—</td>
-                <td>Memproses pengajuan klaim manfaat BPPP bagi ahli waris peserta ASABRI yang gaji pensiunnya dibayarkan di PT. Taspen, namun hak asuransi (THT)-nya tetap di ASABRI.</td>
+                <td>Memproses klaim manfaat Pensiun Warakawuri bagi Istri/Suami peserta yang meninggal dunia, sebagai kejadian TERSENDIRI.</td>
             </tr>
             <tr>
                 <td>21</td>
-                <td>Meninggal Istri/Suami Taspen</td>
+                <td>Meninggal Peserta TASPEN</td>
                 <td class="empty-cell">—</td>
                 <td class="empty-cell">—</td>
-                <td>Memproses klaim manfaat Biaya Pemakaman Istri/Suami (BPI) bagi peserta Taspen yang istri/suaminya meninggal dunia.</td>
+                <td>Memproses klaim BPPP bagi ahli waris peserta ASABRI yang gaji pensiunnya dibayarkan di PT. Taspen, namun hak THT tetap di ASABRI.</td>
             </tr>
             <tr>
                 <td>22</td>
+                <td>Meninggal Istri/Suami Taspen</td>
+                <td class="empty-cell">—</td>
+                <td class="empty-cell">—</td>
+                <td>Memproses klaim BPI bagi peserta Taspen yang istri/suaminya meninggal dunia.</td>
+            </tr>
+            <tr>
+                <td>23</td>
                 <td>Meninggal Dunia Aktif Biasa Tanpa Hak Pensiun</td>
                 <td class="empty-cell">—</td>
                 <td class="empty-cell">—</td>
-                <td>Memproses klaim manfaat NTTA + JKM (SKS+UDW) + NTIP bagi Ahli Waris peserta yang masih AKTIF dan meninggal dunia dalam kondisi BIASA, namun BELUM MENIKAH (bujangan).</td>
+                <td>Memproses NTTA + JKM (SKS+UDW) + NTIP bagi Ahli Waris peserta aktif yang MD Biasa, namun BELUM MENIKAH (bujangan).</td>
             </tr>
         </tbody>
     </table>
 </div>
 
-<!-- RINGKASAN -->
-<div class="summary-box">
-    <h3>Ringkasan Perbandingan</h3>
-    <div class="summary-grid">
-        <div class="summary-card asis">
-            <h4>BRD AS-IS (Bab 4.3)</h4>
-            <p><strong>16 kejadian</strong> teridentifikasi.<br>
-            Belum ada modul Registrasi Klaim.<br>
-            Proses masih banyak manual.<br>
-            JKK Perawatan via WhatsApp.</p>
-        </div>
-        <div class="summary-card tobe">
-            <h4>BRD TO-BE (Bab 4.4)</h4>
-            <p><strong>17 kejadian</strong> teridentifikasi.<br>
-            Penambahan: Registrasi Klaim.<br>
-            Otomasi & integrasi API.<br>
-            JKK Perawatan via Website terintegrasi.</p>
-        </div>
-        <div class="summary-card fsd">
-            <h4>FSD V.0.2</h4>
-            <p><strong>24 kejadian</strong> teridentifikasi (termasuk Mutasi Data & Hutang).<br>
-            Beberapa kejadian BRD dipecah lebih detail.<br>
-            Tambahan 5 kejadian spesifik (Taspen, Tunjangan Orang Tua, dll).<br>
-            Alur per Tab (1-5) dengan verifikasi & approval berjenjang.</p>
-        </div>
-    </div>
-</div>
-
-<div class="mapping-note" style="margin-top:20px;">
-    <strong>Pemetaan Nama Kejadian:</strong><br>
-    • "Kejadian Pensiun" (BRD) = "Pensiun" (FSD)<br>
-    • "Kejadian Keluarga Peserta Meninggal Dunia" (BRD) = "Istri/Suami Meninggal Dunia" + "Anak Meninggal Dunia" (FSD, dipisah per objek)<br>
-    • "Kejadian JKK – Cacat" (BRD) = "Cacat Dinas Biasa" + "Cacat Dinas Khusus" (FSD, dipisah per kategori)<br>
-    • "Kejadian JKK – Gugur/Tewas" (BRD) = "Meninggal Dunia Aktif Tewas" + "Meninggal Dunia Aktif Gugur" (FSD, dipisah per kondisi)<br>
-    • "Kejadian Istri/Suami/Anak Pensiunan Meninggal Dunia" (BRD) = "Pensiun Sendiri – Istri/Suami Meninggal" + "Pensiun Sendiri – Anak Meninggal" (FSD)<br>
-    • "Kejadian Perpanjangan Tunjangan Anak" (BRD) = "Tunjangan Yatim/Piatu/Yatim-Piatu" (FSD)<br>
-    • "Beasiswa JKM/JKK" (BRD) = "Beasiswa JKK" + "Beasiswa JKM" (FSD, dipisah per program)
+<!-- TABEL UNMAPPED (TIDAK TERPETAKAN) -->
+<div class="unmapped-header">E. KEJADIAN YANG TIDAK TERPETAKAN (UNMAPPED)</div>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 50px;">No</th>
+                <th>Nama Kejadian</th>
+                <th>Status Pemetaan</th>
+                <th>Keterangan / Analisa</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>TA Telat</td>
+                <td><span class="badge badge-na">BARU (TIDAK ADA DI BRD/FSD)</span></td>
+                <td>Tidak ditemukan sebagai Use Case Kejadian mandiri di dokumen BRD maupun FSD. Kemungkinan merujuk pada isu operasional/SLA atau masuk ke ranah UKP.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Kekurangan Klaim</td>
+                <td><span class="badge badge-na">BARU (TIDAK ADA DI BRD/FSD)</span></td>
+                <td>Di FSD, "Kekurangan Klaim" hanya tercatat sebagai <strong>Tab 6 pada menu Data Peserta</strong>, bukan sebagai Use Case / Kejadian Klaim yang berdiri sendiri.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Klaim Sisa SRKK</td>
+                <td><span class="badge badge-na">BARU (TIDAK ADA DI BRD/FSD)</span></td>
+                <td>SRKK (Santunan Risiko Kematian Khusus) diproses bersamaan pada kejadian <em>Meninggal Dunia Aktif Tewas/Gugur</em>. Tidak ada use case terpisah untuk "Sisa SRKK".</td>
+            </tr>
+            <tr style="background: #fff3e0;">
+                <td>4</td>
+                <td>Kecelakaan Kerja (JKK) – Proses Perawatan</td>
+                <td><span class="badge badge-split">ADA DI BRD/FSD, TIDAK ADA DI LIST BARU</span></td>
+                <td>Memiliki alur SJP, Restitusi, dan Reimburse yang sangat detail di FSD (Use Case 7.2.7), namun tidak dicantumkan di list baru Anda.</td>
+            </tr>
+            <tr style="background: #fff3e0;">
+                <td>5</td>
+                <td>Kejadian Hutang</td>
+                <td><span class="badge badge-split">ADA DI BRD/FSD, TIDAK ADA DI LIST BARU</span></td>
+                <td>Merupakan Use Case mandiri di FSD (7.10) untuk mengelola siklus hidup hutang/piutang peserta (potongan otomatis, keringanan, pelunasan manual).</td>
+            </tr>
+            <tr style="background: #fff3e0;">
+                <td>6</td>
+                <td>Mutasi Data Peserta</td>
+                <td><span class="badge badge-split">ADA DI BRD/FSD, TIDAK ADA DI LIST BARU</span></td>
+                <td>Merupakan Use Case mandiri di FSD (7.9) untuk perpanjangan kuliah, pindah kantor bayar, tambah keluarga, dan penghentian tunjangan.</td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 
 </body>
